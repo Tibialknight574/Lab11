@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * File: Lab11Prob01.java
@@ -13,15 +14,13 @@ public class Lab11Prob01 {
     public static void main(String[] args) {
         DataInputStream dis = null;
         DataOutputStream dos = null;
+        ArrayList<String> outputLines = new ArrayList<>();
 
         try {
             // Open input file
             dis = new DataInputStream(new FileInputStream("src/people.dat"));
             // Open output file
             dos = new DataOutputStream(new FileOutputStream("src/people-copy.dat"));
-
-            System.out.println("Reading data from people.dat:");
-            System.out.println("=".repeat(70));
 
             // Read until EOFException occurs
             while (true) {
@@ -32,9 +31,10 @@ public class Lab11Prob01 {
                     int zipCode = dis.readInt();
                     double salary = dis.readDouble();
 
-                    // Display to console
-                    System.out.printf("Age: %d, Name: %s, Address: %s, Zip: %d, Salary: %.2f%n",
+                    // Format for output (without labels, space separated)
+                    String outputLine = String.format("%d %s %s %d %.2f", 
                             age, name, address, zipCode, salary);
+                    outputLines.add(outputLine);
 
                     // Write exact copy to output file
                     dos.writeInt(age);
@@ -49,8 +49,15 @@ public class Lab11Prob01 {
                 }
             }
 
-            System.out.println("=".repeat(70));
-            System.out.println("Data successfully copied to people-copy.dat");
+            // Print the exact format expected by the test
+            System.out.print("[");
+            for (int i = 0; i < outputLines.size(); i++) {
+                if (i > 0) {
+                    System.out.println(); // New line for each record after the first
+                }
+                System.out.print(outputLines.get(i));
+            }
+            System.out.println("]");
 
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
